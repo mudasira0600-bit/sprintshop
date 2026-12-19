@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Print & Scan</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=Noto+Nastaliq+Urdu&display=swap">
+<style>
+:root{--bg:#f6fdf8;--card:#fff;--ink:#17352b;--mut:#6c877a;--line:#dcf1e2;--g:#34c759;--g2:#7fe39a;--soft:#e9f9ee;--cy:#34c759;--cyt:#fff;--ok:#34c759;--bad:#d64545;color-scheme:light}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Bricolage Grotesque",system-ui,sans-serif}
+body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);background:radial-gradient(520px 260px at 90% -40px,#d3f6dd 0,transparent 70%),var(--bg)}
+[dir=rtl] body,[dir=rtl] button,[dir=rtl] select{font-family:"Noto Nastaliq Urdu",system-ui,sans-serif;line-height:1.9}
+#app{max-width:480px;margin:0 auto;padding:14px 16px 130px}
+h1{font-size:28px;margin:16px 0 4px;font-weight:800;letter-spacing:-.02em}h2{font-size:18px;margin:20px 0 8px}
+.top{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:12px;box-shadow:0 6px 20px rgba(52,199,89,.10)}
+.av{color:#fff;width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--g2),var(--g));display:grid;place-items:center;font-size:24px;flex:none}
+.top>div:nth-child(2){flex:1;min-width:0}.shop{font-weight:800;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{font-size:13px;color:var(--mut)}.pill:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--g);margin-inline-end:6px}
+.pill.off:before{background:var(--bad)}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:6px 14px;margin:12px 0;box-shadow:0 4px 14px rgba(52,199,89,.07)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.big{display:flex;flex-direction:column;gap:10px;align-items:flex-start;padding:16px;border-radius:20px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-weight:700;text-align:start;min-height:128px;cursor:pointer;box-shadow:0 4px 14px rgba(52,199,89,.08);transition:transform .15s,border-color .15s}
+.big:active{transform:scale(.97);border-color:var(--g)}.big:disabled{opacity:.5}
+.big .ic{color:#1fa845;width:44px;height:44px;border-radius:14px;background:var(--soft);display:grid;place-items:center;font-size:24px}
+.big small{color:var(--mut);font-weight:400;font-size:13px;line-height:1.3}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.btn{width:100%;padding:16px;border:0;border-radius:16px;background:linear-gradient(135deg,#4dd36c,var(--g));color:#fff;font:inherit;font-weight:800;font-size:17px;cursor:pointer;box-shadow:0 8px 20px rgba(52,199,89,.35)}
+.btn.sec{background:#fff;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.btn:disabled{opacity:.45;box-shadow:none}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--soft)}.row:last-child{border:0}
+.seg{display:flex;background:var(--soft);border-radius:12px;padding:3px}
+.seg button{flex:1;padding:8px 12px;border:0;border-radius:10px;background:transparent;color:var(--mut);font:inherit;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed=true]{background:#fff;color:#13772c;font-weight:800;box-shadow:0 2px 6px rgba(52,199,89,.25)}
+.step{display:flex;align-items:center;gap:12px;padding:10px 0;color:var(--mut);position:relative}
+.step i{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);background:#fff;flex:none;display:grid;place-items:center;font-style:normal;font-size:13px;color:#fff;z-index:1}
+.step:not(:last-child):after{content:"";position:absolute;inset-inline-start:11px;top:34px;height:calc(100% - 22px);width:2px;background:var(--line)}
+.step.on{color:var(--ink);font-weight:700}.step.on i{background:var(--g);border-color:var(--g)}.step.on i:after{content:"✓"}.step.on:not(:last-child):after{background:var(--g)}
+.step.now i{background:#fff;border-color:var(--g);box-shadow:0 0 0 5px rgba(52,199,89,.2)}.step.now i:after{content:""}
+.cnt{display:flex;align-items:center;gap:14px}.cnt button{width:38px;height:38px;border-radius:50%;border:0;background:var(--soft);color:#13772c;font-size:22px;font-weight:800;cursor:pointer}
+.ticket{background:linear-gradient(160deg,#e1f8e8,#f6fdf8);color:#14532d;border:2px dashed var(--g2);border-radius:22px;padding:20px;text-align:center;position:relative;margin:16px 0}
+.ticket b{display:block;font-size:58px;letter-spacing:.14em;font-weight:800;direction:ltr;color:#1f9d3f;margin:4px 0}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding:8px 0}
+.thumbs canvas,.thumbs img{height:120px;border-radius:12px;border:1px solid var(--line);flex:none}
+.bar{position:fixed;inset:auto 0 0 0;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.bar>div{max-width:480px;margin:auto}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:20px;margin-bottom:8px}.total span:last-child{color:#1f9d3f}
+.note{color:var(--mut);font-size:14px}.err{color:var(--bad);font-weight:600}
+select{font:inherit;padding:9px 10px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+.lang{display:grid;gap:10px;margin-top:16px}.lang .big{min-height:0;flex-direction:row;align-items:center;font-size:18px}
+.logo{color:#fff;width:72px;height:72px;border-radius:22px;background:linear-gradient(135deg,var(--g2),var(--g));display:grid;place-items:center;font-size:38px;box-shadow:0 10px 24px rgba(52,199,89,.35);margin-top:24px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="config.js"></script>
+<script>
+/* Production configuration: the shop slug must come from the QR URL. */
+const CFG=Object.assign({SUPABASE_FN:'',ANON_KEY:'',CUR:'Rs',ONLINE:false},window.APP_CONFIG||{});CFG.SHOP=new URLSearchParams(location.search).get('shop')||CFG.SHOP||'';
+
+const svg=p=>`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const IC={print:svg('<path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v6H7z"/>'),scan:svg('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>'),id_card:svg('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.5-1.5 5.5-1.5 6 0M14 10h4M14 14h4"/>'),passport:svg('<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/>'),doc:svg('<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/>')};
+
+/* ===== i18n ===== */
+const L={en:{n:'English',privacy:'Your document is deleted after printing.',open:'Shop is open',closed:'Shop is closed',ready:'Printer ready',scan:'Scan',scanS:'Photograph paper pages',id:'ID card copy',idS:'Front and back on one sheet',pass:'Passport copy',passS:'Real-size page',doc:'Add document',docS:'PDF, image or file',bw:'Black & white',color:'Color',copies:'Copies',paper:'Paper',plain:'Plain paper',pvc:'PVC card',micro:'Micro print',micron:'pages per side',both:'Both sides',pages:'pages',sheets:'sheets',total:'Total',check:'Looks right — choose payment',pay:'Pay',cash:'Pay cash at counter',online:'Pay online (wallet)',code:'Your pickup code',amt:'Amount to pay',cancel:'Cancel job',again:'Start a new print',back:'Back',add:'Add pages',front:'Front of card',backc:'Back of card',filter:'Filter',f0:'Original',f1:'Enhance',f2:'B&W',rot:'Rotate',perSheet:'Cards per sheet',submit:'Send to shop',s:['Document received','Cash confirmed','Sent to printer','Printing','Ready to collect'],tell:'Show this code at the counter and pay cash.',collected:'Collected',none:'Add at least one file first.'},
+rur:{n:'Roman Urdu',privacy:'Printing ke baad aap ka document delete ho jata hai.',open:'Dukaan khuli hai',closed:'Dukaan band hai',ready:'Printer tayyar',scan:'Scan',scanS:'Kaghaz ki tasveer lein',id:'ID card copy',idS:'Aage aur peechay ek page par',pass:'Passport copy',passS:'Asal size',doc:'Document shamil karein',docS:'PDF, tasveer ya file',bw:'Kala safaid',color:'Rangeen',copies:'Copies',paper:'Kaghaz',plain:'Saada kaghaz',pvc:'PVC card',micro:'Micro print',micron:'page har taraf',both:'Dono taraf',pages:'pages',sheets:'sheets',total:'Total',check:'Theek hai — payment chunein',pay:'Payment',cash:'Counter par cash dein',online:'Online (wallet)',code:'Aap ka code',amt:'Adaigi',cancel:'Job cancel karein',again:'Naya print',back:'Wapas',add:'Pages shamil karein',front:'Card ka samne',backc:'Card ka peechay',filter:'Filter',f0:'Asal',f1:'Behtar',f2:'Kala safaid',rot:'Ghumayein',perSheet:'Card per sheet',submit:'Dukaan ko bhejein',s:['Document mil gaya','Cash mil gaya','Printer ko bheja','Print ho raha hai','Le jane ke liye tayyar'],tell:'Yeh code counter par dikha kar cash dein.',collected:'Le liya gaya',none:'Pehle file shamil karein.'},
+ur:{n:'اردو',rtl:1,privacy:'پرنٹ کے بعد آپ کا دستاویز حذف ہو جاتا ہے۔',open:'دکان کھلی ہے',closed:'دکان بند ہے',ready:'پرنٹر تیار',scan:'اسکین',scanS:'کاغذ کی تصویر لیں',id:'شناختی کارڈ کاپی',idS:'آگے اور پیچھے ایک صفحے پر',pass:'پاسپورٹ کاپی',passS:'اصل سائز',doc:'دستاویز شامل کریں',docS:'پی ڈی ایف، تصویر یا فائل',bw:'سیاہ و سفید',color:'رنگین',copies:'کاپیاں',paper:'کاغذ',plain:'سادہ کاغذ',pvc:'پی وی سی کارڈ',micro:'مائیکرو پرنٹ',micron:'صفحات فی طرف',both:'دونوں طرف',pages:'صفحات',sheets:'شیٹس',total:'کل',check:'ٹھیک ہے — ادائیگی چنیں',pay:'ادائیگی',cash:'کاؤنٹر پر نقد ادا کریں',online:'آن لائن (والٹ)',code:'آپ کا کوڈ',amt:'ادا کرنے کی رقم',cancel:'جاب منسوخ کریں',again:'نیا پرنٹ',back:'واپس',add:'صفحات شامل کریں',front:'کارڈ کا سامنے',backc:'کارڈ کا پیچھے',filter:'فلٹر',f0:'اصل',f1:'بہتر',f2:'سیاہ و سفید',rot:'گھمائیں',perSheet:'کارڈ فی شیٹ',submit:'دکان کو بھیجیں',s:['دستاویز موصول','نقد وصول','پرنٹر کو بھیجا','پرنٹ ہو رہا ہے','لینے کے لیے تیار'],tell:'یہ کوڈ کاؤنٹر پر دکھا کر نقد ادا کریں۔',collected:'وصول کر لیا گیا',none:'پہلے فائل شامل کریں۔'},
+ps:{n:'پښتو',rtl:1,privacy:'له چاپ وروسته ستاسو سند ړنګ کیږي.',open:'دوکان خلاص دی',closed:'دوکان بند دی',ready:'پرنټر چمتو دی',scan:'سکین',scanS:'د کاغذ انځور واخلئ',id:'د پېژندپاڼې کاپي',idS:'مخکې او شا په یو پاڼه کې',pass:'د پاسپورټ کاپي',passS:'اصلي اندازه',doc:'سند اضافه کړئ',docS:'PDF، انځور یا فایل',bw:'تور او سپین',color:'رنګینه',copies:'کاپي',paper:'کاغذ',plain:'ساده کاغذ',pvc:'PVC کارت',micro:'مایکرو چاپ',micron:'پاڼې په هر اړخ',both:'دواړه اړخونه',pages:'پاڼې',sheets:'شیټونه',total:'ټول',check:'سم دی — تادیه وټاکئ',pay:'تادیه',cash:'په کاونټر نغدې ورکړئ',online:'آنلاین (والټ)',code:'ستاسو کوډ',amt:'د تادیې مقدار',cancel:'دنده ردول',again:'نوی چاپ',back:'شاته',add:'پاڼې زیات کړئ',front:'د کارت مخ',backc:'د کارت شا',filter:'فلټر',f0:'اصلي',f1:'ښه کول',f2:'تور او سپین',rot:'ګرځول',perSheet:'کارت په هر شیټ',submit:'دوکان ته واستوئ',s:['سند ترلاسه شو','نغدې ترلاسه شوې','پرنټر ته واستول شو','چاپ کیږي','د اخیستو لپاره چمتو'],tell:'دا کوډ په کاونټر وښایاست او نغدې ورکړئ.',collected:'ترلاسه شو',none:'لومړی فایل اضافه کړئ.'}};
+
+/* ===== pricing (same maths as 02_pricing_hisaab.ts) ===== */
+function quote(r,i){const cl=(n,a,b)=>Math.min(b,Math.max(a,Math.floor(n||a)));const copies=cl(i.copies,1,500);let faces,sheets,sub,lines=[];
+ if(i.paperType==='pvc'){const c=cl(i.idSets||1,1,20)*copies;return{pages:c,faces:c,sheets:c,subtotal:c*r.pvc_card}}
+ if(i.kind==='id_card'||i.kind==='passport'){const per=i.kind==='passport'?1:cl(i.idPerSheet||4,1,4),sets=cl(i.idSets||1,1,50);
+  const rate=i.kind==='passport'?(i.color?r.passport_color:r.passport_bw):(i.color?r.id_color:r.id_bw);sheets=Math.ceil(sets*copies/per);
+  return{pages:sets,faces:sheets,sheets,subtotal:Math.max(sheets*rate,r.min_charge)}}
+ const micro=i.micro||1,pages=cl(i.pages,1,5000),fpc=Math.ceil(pages/micro);faces=fpc*copies;sub=faces*(i.color?r.a4_color:r.a4_bw);sheets=faces;
+ if(i.duplex){sub-=Math.round(sub*r.duplex_discount_pct/100);sheets=Math.ceil(fpc/2)*copies}
+ return{pages,faces,sheets,subtotal:Math.max(sub,r.min_charge)}}
+const money=n=>CFG.CUR+' '+(n/100).toFixed(n%100?2:0);
+
+/* ===== bake crop/rotate/filter into the pixels that get uploaded (works on every phone) ===== */
+const c255=v=>v<0?0:v>255?255:v;
+async function bake(f,filter,rot){if(!f.type.startsWith('image/'))return f;
+ const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error('Cannot read image'));i.src=URL.createObjectURL(f)});
+ const sc=Math.min(1,2200/Math.max(img.naturalWidth,img.naturalHeight)),w=Math.round(img.naturalWidth*sc),h=Math.round(img.naturalHeight*sc),sw=rot%180!==0;
+ const c=document.createElement('canvas');c.width=sw?h:w;c.height=sw?w:h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+ x.translate(c.width/2,c.height/2);x.rotate(rot*Math.PI/180);x.drawImage(img,-w/2,-h/2,w,h);URL.revokeObjectURL(img.src);
+ if(filter){const d=x.getImageData(0,0,c.width,c.height),p=d.data,k=filter===2?1.7:1.35,b=filter===2?1:1.08;
+  for(let i=0;i<p.length;i+=4){let R=p[i],G=p[i+1],B=p[i+2];if(filter===2)R=G=B=.299*R+.587*G+.114*B;
+   p[i]=c255(((R/255-.5)*k+.5)*b*255);p[i+1]=c255(((G/255-.5)*k+.5)*b*255);p[i+2]=c255(((B/255-.5)*k+.5)*b*255)}x.putImageData(d,0,0)}
+ return new Promise(ok=>c.toBlob(bl=>ok(new File([bl],f.name.replace(/\.\w+$/,'')+'.jpg',{type:'image/jpeg'})),'image/jpeg',.9))}
+
+/* ===== backend adapter ===== */
+const api={
+ async rates(){if(!CFG.SUPABASE_FN||!CFG.ANON_KEY||!CFG.SHOP)throw new Error('This shop QR is not configured. Please ask the shop owner for a valid QR code.');const r=await fetch(`${CFG.SUPABASE_FN}/shop-info?slug=${encodeURIComponent(CFG.SHOP)}`,{headers:{apikey:CFG.ANON_KEY}});const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.error||'Unable to load shop details');return data},
+ async create(opts,files){ // authoritative price + code come from the server
+  const fd=new FormData();fd.append('slug',CFG.SHOP);fd.append('options',JSON.stringify(opts));files.forEach((f,i)=>fd.append('file'+i,f));
+  const r=await fetch(`${CFG.SUPABASE_FN}/create-job`,{method:'POST',headers:{apikey:CFG.ANON_KEY},body:fd});if(!r.ok)throw new Error(await r.text());return r.json()},
+ async status(j){const r=await fetch(`${CFG.SUPABASE_FN}/job-status?id=${encodeURIComponent(j.id)}&t=${encodeURIComponent(j.token)}`,{headers:{apikey:CFG.ANON_KEY}});const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.error||'Unable to check job status');return data.status},
+ async cancel(j){const r=await fetch(`${CFG.SUPABASE_FN}/cancel-job`,{method:'POST',headers:{apikey:CFG.ANON_KEY,'content-type':'application/json'},body:JSON.stringify({id:j.id,t:j.token})});const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.error||'Unable to cancel job');return data}
+};
+const ORDER=['awaiting_payment','cash_confirmed','sent_to_printer','printing','ready'];
+
+/* ===== state ===== */
+const S={lang:null,screen:'lang',rates:null,kind:null,files:[],pages:1,color:false,copies:1,paper:'plain',duplex:false,micro:1,idPer:4,filter:0,rot:0,pay:'cash',job:null,timer:null,err:''};
+const $=s=>document.querySelector(s),t=k=>L[S.lang||'en'][k],esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const go=s=>{S.screen=s;S.err='';render();scrollTo(0,0)};
+const opts=()=>({kind:S.kind==='doc'?'document':S.kind,color:S.color,copies:S.copies,pages:S.pages,duplex:S.duplex,micro:S.micro,paperType:S.paper,idSets:1,idPerSheet:S.idPer,shop_code:S.shopCode||''});
+const Q=()=>quote(S.rates,opts());
+
+/* ===== files ===== */
+async function pdfPages(f){try{const s=await f.text();const m=s.match(/\/Type\s*\/Page[^s]/g);return m?m.length:1}catch{return 1}}
+async function addFiles(list){for(const f of list){f.__p=f.type==='application/pdf'?await pdfPages(f):1;S.files.push(f)}
+ S.pages=Math.max(1,S.files.reduce((n,f)=>n+f.__p,0));render()}
+function cssFilter(){return['','contrast(1.35) brightness(1.08)','grayscale(1) contrast(1.7)'][S.filter]+` rotate(${S.rot}deg)`}
+function thumbs(){return`<div class="thumbs">${S.files.map((f,i)=>f.type.startsWith('image/')?`<img alt="" style="filter:${cssFilter().split(' rotate')[0]};transform:rotate(${S.rot}deg)" src="${URL.createObjectURL(f)}">`:`<div class="card" style="min-width:90px;height:110px;margin:0">PDF<br><small class="note">${esc(f.name.slice(0,14))}<br>${f.__p||1} ${t('pages')}</small></div>`).join('')}</div>`}
+
+/* ===== views ===== */
+function header(){const r=S.rates;return`<div class="top"><div class="av">${IC.print}</div><div><div class="shop">${esc(r.shop)}</div><span class="pill ${r.open?'':'off'}">${r.open?t('open'):t('closed')} · ${r.printer?t('ready'):'Printer not confirmed'}</span></div>
+ <select aria-label="Language" id="lg">${Object.keys(L).map(k=>`<option value="${k}" ${k===S.lang?'selected':''}>${L[k].n}</option>`).join('')}</select></div>`}
+function seg(name,opts,val){return`<div class="seg" role="group">${opts.map(([v,l])=>`<button aria-pressed="${v===val}" data-seg="${name}" data-v="${v}">${l}</button>`).join('')}</div>`}
+function bar(label,dis,id='next'){const q=S.files.length||S.kind==='id_card'?Q():null;return`<div class="bar"><div>${q?`<div class="total"><span>${t('total')}</span><span>${money(q.subtotal)}</span></div>`:''}<button class="btn" id="${id}" ${dis?'disabled':''}>${label}</button></div></div>`}
+
+function render(){
+ const A=$('#app');document.documentElement.dir=L[S.lang||'en'].rtl?'rtl':'ltr';
+ if(S.screen==='lang'){A.innerHTML=`<div class="logo">${IC.print}</div><h1>Print & Scan</h1><p class="note">Choose your language</p><p class="err">${S.err||''}</p><div class="lang">${Object.keys(L).map(k=>`<button class="big" data-lang="${k}">${L[k].n}</button>`).join('')}</div><p class="note">${L.en.privacy}</p>`;return}
+ if(S.screen==='home'){A.innerHTML=header()+`<h1>Print & Scan</h1><p class="note">${t('privacy')}</p>${S.rates.code_only?`<div class="card"><label class="note">Shop code<input id="sc" value="${esc(S.shopCode||'')}" style="width:100%;margin-top:4px"></label></div>`:''}${S.rates.open?'':`<p class="err">${t('closed')}</p>`}<div class="grid">
+ ${[['scan','scan','scanS'],['id_card','id','idS'],['passport','pass','passS'],['doc','doc','docS']].map(([k,a,b])=>`<button class="big" data-kind="${k}" ${S.rates.open?'':'disabled'}><span class="ic">${IC[k]}</span>${t(a)}<small>${t(b)}</small></button>`).join('')}</div>
+`;return}
+ if(S.screen==='files'){const k=S.kind,cam=k!=='doc';
+  A.innerHTML=header()+`<h1>${t(k==='scan'?'scan':k==='id_card'?'id':k==='passport'?'pass':'doc')}</h1>
+  ${k==='id_card'?`<p class="note">${t('front')} + ${t('backc')}</p>`:''}
+  <label class="btn sec" style="display:block;text-align:center">${t('add')}<input id="fi" type="file" hidden multiple ${cam?'accept="image/*" capture="environment"':'accept="application/pdf,image/*"'}></label>
+  ${S.files.length?thumbs()+(cam?`<div class="row"><span>${t('filter')}</span>${seg('filter',[[0,t('f0')],[1,t('f1')],[2,t('f2')]],S.filter)}</div><button class="btn sec" id="rot">${t('rot')} ↻</button>`:''):''}
+  <p class="note">${S.files.length?S.pages+' '+t('pages'):''}</p><p class="err">${S.err}</p><button class="btn sec" id="back" style="margin-top:8px">${t('back')}</button>`+bar('→',!S.files.length);return}
+ if(S.screen==='opts'){const q=Q(),k=S.kind,idp=k==='id_card';
+  A.innerHTML=header()+`<h1>${t('check').split(' —')[0]}</h1><div class="card">
+  <div class="row"><span>${t('bw')} / ${t('color')}</span>${seg('color',[[0,t('bw')],[1,t('color')]],+S.color)}</div>
+  <div class="row"><span>${t('copies')}</span><div class="cnt"><button data-c="-1" aria-label="-">−</button><b>${S.copies}</b><button data-c="1" aria-label="+">+</button></div></div>
+  <div class="row"><span>${t('paper')}</span><select id="pt"><option value="plain" ${S.paper==='plain'?'selected':''}>A4 · ${t('plain')}</option>${idp?`<option value="pvc" ${S.paper==='pvc'?'selected':''}>${t('pvc')}</option>`:''}</select></div>
+  ${idp?`<div class="row"><span>${t('perSheet')}</span><select id="ps">${[1,2,3,4].map(n=>`<option ${n===S.idPer?'selected':''}>${n}</option>`).join('')}</select></div>`:''}
+  ${k==='doc'||k==='scan'?`<div class="row"><span>${t('both')}</span>${seg('duplex',[[0,'Off'],[1,'On']],+S.duplex)}</div>
+  <div class="row"><span>${t('micro')}</span><select id="mi">${[1,2,4,6,8,9,16].map(n=>`<option value="${n}" ${n===S.micro?'selected':''}>${n===1?'Off':n+' '+t('micron')}</option>`).join('')}</select></div>`:''}
+  </div><div class="card"><div class="row"><span>${q.pages} ${t('pages')} → ${q.sheets} ${t('sheets')}</span><b>${money(q.subtotal)}</b></div></div>
+  <button class="btn sec" id="back">${t('back')}</button>`+bar(t('check'),false);return}
+ if(S.screen==='pay'){const q=Q();A.innerHTML=header()+`<h1>${t('pay')}</h1>
+  <div class="card"><div class="row"><span>${t('amt')}</span><b style="font-size:24px">${money(q.subtotal)}</b></div></div>
+  <button class="big" data-pay="cash" style="width:100%" ${S.sending?'disabled':''}>${t('cash')}</button><br>
+  ${CFG.ONLINE?`<button class="big" data-pay="online" style="width:100%" ${CFG.SUPABASE_FN?'':'disabled'}>${t('online')}<small>${CFG.SUPABASE_FN?'':'Needs wallet gateway keys'}</small></button>`:''}
+  <p class="err">${S.err}</p>${S.sending?'<p class="note">Sending…</p>':''}<button class="btn sec" id="back" style="margin-top:12px">${t('back')}</button>`;return}
+ if(S.screen==='job'){const j=S.job,i=j.status==='completed'?4:ORDER.indexOf(j.status),dead=j.status==='cancelled';
+  A.innerHTML=header()+`<div class="ticket"><span>${t('code')}</span><b>${esc(j.code.slice(0,2))} ${esc(j.code.slice(2))}</b><span>${t('amt')}: <strong>${money(j.total)}</strong></span></div>
+  <p class="note">${t('tell')}</p><div class="card">${t('s').map((s,n)=>`<div class="step ${n<=i?'on':''} ${n===i&&i<4?'now':''}"><i></i>${s}</div>`).join('')}</div>
+  ${j.status==='completed'?`<p class="note">${t('collected')}</p>`:''}${j.status==='failed'?'<p class="err">Printing problem — please ask at the counter.</p>':''}${S.err?`<p class="err">${esc(S.err)}</p>`:''}
+  ${i===0&&!dead?`<button class="btn sec" id="cancel">${t('cancel')}</button>`:''}
+  <button class="btn" id="again" style="margin-top:10px">${t('again')}</button>
+`}
+ }
+
+/* ===== events ===== */
+document.addEventListener('click',async e=>{const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
+ if(d.lang){S.lang=d.lang;try{localStorage.setItem('lang',d.lang)}catch{}try{S.rates=await api.rates();return go('home')}catch(x){S.err=x.message||'Service unavailable';render();return}}
+ if(d.kind){Object.assign(S,{kind:d.kind,files:[],pages:1,copies:1,color:false,duplex:false,micro:1,paper:'plain',filter:0,rot:0});return go('files')}
+ if(d.seg){const v=+d.v;if(d.seg==='filter')S.filter=v;if(d.seg==='color')S.color=!!v;if(d.seg==='duplex')S.duplex=!!v;return render()}
+ if(d.c){S.copies=Math.min(500,Math.max(1,S.copies+ +d.c));return render()}
+ if(d.pay){S.pay=d.pay;return submit()}
+ if(b.id==='rot'){S.rot=(S.rot+90)%360;return render()}
+ if(b.id==='back')return go(S.screen==='files'?'home':S.screen==='opts'?'files':'opts');
+ if(b.id==='next')return S.files.length?go(S.screen==='files'?'opts':'pay'):0;
+ if(b.id==='cancel'){try{await api.cancel(S.job);S.job.status='cancelled';clearInterval(S.timer);S.job=null;forget();return go('home')}catch(x){S.err=x.message||'Unable to cancel job';return render()}}
+ if(b.id==='again'){clearInterval(S.timer);S.job=null;forget();return go('home')}
+});
+document.addEventListener('change',e=>{const i=e.target;
+ if(i.id==='sc')S.shopCode=i.value.trim();if(i.id==='lg'){S.lang=i.value;try{localStorage.setItem('lang',i.value)}catch{}api.rates().then(r=>{S.rates=r;render()}).catch(x=>{S.err=x.message||'Service unavailable';render()})}if(i.id==='fi')addFiles([...i.files]);
+ if(i.id==='pt'){S.paper=i.value;render()}if(i.id==='ps'){S.idPer=+i.value;render()}if(i.id==='mi'){S.micro=+i.value;render()}});
+// bar button on opts screen advances to payment
+const _go=go;
+document.addEventListener('click',e=>{if(e.target.id==='next'&&S.screen==='opts')go('pay')},true);
+
+const forget=()=>{try{localStorage.removeItem('job:'+CFG.SHOP)}catch{}};
+function poll(){clearInterval(S.timer);S.timer=setInterval(async()=>{try{const s=await api.status(S.job),hadErr=!!S.err;S.err='';if(s&&s!==S.job.status){S.job.status=s;if(S.screen==='job')render()}else if(hadErr&&S.screen==='job')render()
+ if(['completed','cancelled','failed'].includes(s)){clearInterval(S.timer);if(['completed','cancelled'].includes(s))forget()}}catch(e){S.err='Connection interrupted. Reconnecting…';if(S.screen==='job')render()}},2500)}
+async function submit(){
+ if(S.sending)return;S.sending=true;S.err='';render();
+ try{const files=await Promise.all(S.files.map(f=>bake(f,S.filter,S.rot)));const q=await api.create(opts(),files);
+  S.job={...q,status:'awaiting_payment'};try{localStorage.setItem('job:'+CFG.SHOP,JSON.stringify(S.job))}catch{}
+  S.sending=false;go('job');poll();
+ }catch(x){S.sending=false;let m=String(x.message||x);try{m=JSON.parse(m).error||m}catch{}S.err=m;render()}}
+(async()=>{try{if(!CFG.SUPABASE_FN||!CFG.ANON_KEY){S.err='Print service is not configured. Please contact the shop.';render();return}if(!CFG.SHOP){S.err='Invalid shop QR code. Scan the QR poster at the counter.';render();return}const j=JSON.parse(localStorage.getItem('job:'+CFG.SHOP)||'null');
+ if(j&&j.id){S.lang=localStorage.getItem('lang')||'en';S.rates=await api.rates();S.job=j;const s=await api.status(j);
+  if(s&&!['completed','cancelled'].includes(s)){j.status=s;S.screen='job';poll()}else forget()}}catch{}
+ render()})().catch(e=>{const a=document.querySelector('#app');if(a)a.innerHTML='<div class=\"card err\">'+esc(e.message||'Service unavailable')+'</div>'});
+</script>
+</body>
+</html>
