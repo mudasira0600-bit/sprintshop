@@ -10,7 +10,7 @@
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Bricolage Grotesque",system-ui,sans-serif}
 body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);background:radial-gradient(520px 260px at 90% -40px,#d3f6dd 0,transparent 70%),var(--bg)}
 [dir=rtl] body,[dir=rtl] button,[dir=rtl] select{font-family:"Noto Nastaliq Urdu",system-ui,sans-serif;line-height:1.9}
-#app{max-width:480px;margin:0 auto;padding:14px 16px 130px}
+#app{max-width:560px;margin:0 auto;padding:14px 16px 130px}
 h1{font-size:28px;margin:16px 0 4px;font-weight:800;letter-spacing:-.02em}h2{font-size:18px;margin:20px 0 8px}
 .top{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:12px;box-shadow:0 6px 20px rgba(52,199,89,.10)}
 .av{color:#fff;width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--g2),var(--g));display:grid;place-items:center;font-size:24px;flex:none}
@@ -42,12 +42,27 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .thumbs{display:flex;gap:8px;overflow-x:auto;padding:8px 0}
 .thumbs canvas,.thumbs img{height:120px;border-radius:12px;border:1px solid var(--line);flex:none}
 .bar{position:fixed;inset:auto 0 0 0;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
-.bar>div{max-width:480px;margin:auto}
+.bar>div{max-width:560px;margin:auto}
 .total{display:flex;justify-content:space-between;font-weight:800;font-size:20px;margin-bottom:8px}.total span:last-child{color:#1f9d3f}
 .note{color:var(--mut);font-size:14px}.err{color:var(--bad);font-weight:600}
 select{font:inherit;padding:9px 10px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
 .lang{display:grid;gap:10px;margin-top:16px}.lang .big{min-height:0;flex-direction:row;align-items:center;font-size:18px}
 .logo{color:#fff;width:72px;height:72px;border-radius:22px;background:linear-gradient(135deg,var(--g2),var(--g));display:grid;place-items:center;font-size:38px;box-shadow:0 10px 24px rgba(52,199,89,.35);margin-top:24px}
+#app.wide{max-width:1020px}.jobgrid{display:block}
+@media(min-width:900px){.jobgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}.jobgrid>div>.card:first-child,.jobgrid .ticket{margin-top:0}}
+.banner{border-radius:14px;padding:10px 14px;margin:10px 0;font-weight:600;background:var(--soft);color:#14532d}.banner.warn{background:#fff7e0;color:#7a5413}.banner.bad{background:#fdeaea;color:var(--bad)}.banner.info{background:#efe4ff;color:#52308f}
+.chatc{padding:12px 14px}.chatc h2{margin:2px 0 8px;display:flex;align-items:center;gap:8px}
+.bdg{display:inline-block;min-width:20px;padding:1px 6px;border-radius:99px;background:var(--bad);color:#fff;font-size:12px;font-weight:800;text-align:center}
+.cmsgs{height:min(46vh,380px);overflow:auto;background:#f1f9f3;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.cm{max-width:88%}.cm.me{align-self:flex-end}.cm .b{padding:8px 12px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.cm.me .b{background:var(--g);color:#fff;border-end-end-radius:4px}.cm.shop .b{background:#fff;border:1px solid var(--line);border-end-start-radius:4px}
+.cm .t{font-size:12px;color:var(--mut);margin-top:2px}.cm.me .t{text-align:end}.cm .t .seen{color:#13772c;font-weight:700}.cm .t .bad{color:var(--bad)}.cm.pend .b{opacity:.7}
+.cm .who{font-size:12px;font-weight:700;color:var(--mut);margin-bottom:2px}.cm.newm .b{box-shadow:0 0 0 3px rgba(52,199,89,.35)}
+.cin{display:flex;gap:8px;margin-top:10px;align-items:flex-end}.cin textarea{flex:1;font:inherit;padding:10px 12px;border-radius:14px;border:1.5px solid var(--line);resize:none;min-height:46px;max-height:120px;background:#fff;color:var(--ink)}
+.cin .btn{width:auto;padding:12px 18px;font-size:16px}
+.lnk{border:0;background:none;color:#13772c;text-decoration:underline;cursor:pointer;font:inherit;padding:0}
+.notel{width:100%;font:inherit;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);margin-top:6px;resize:vertical;min-height:64px;background:#fff;color:var(--ink)}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -65,6 +80,37 @@ const L={en:{n:'English',privacy:'Your document is deleted after printing.',open
 rur:{n:'Roman Urdu',privacy:'Printing ke baad aap ka document delete ho jata hai.',open:'Dukaan khuli hai',closed:'Dukaan band hai',ready:'Printer tayyar',scan:'Scan',scanS:'Kaghaz ki tasveer lein',id:'ID card copy',idS:'Aage aur peechay ek page par',pass:'Passport copy',passS:'Asal size',doc:'Document shamil karein',docS:'PDF, tasveer ya file',bw:'Kala safaid',color:'Rangeen',copies:'Copies',paper:'Kaghaz',plain:'Saada kaghaz',pvc:'PVC card',micro:'Micro print',micron:'page har taraf',both:'Dono taraf',pages:'pages',sheets:'sheets',total:'Total',check:'Theek hai — payment chunein',pay:'Payment',cash:'Counter par cash dein',online:'Online (wallet)',code:'Aap ka code',amt:'Adaigi',cancel:'Job cancel karein',again:'Naya print',back:'Wapas',add:'Pages shamil karein',front:'Card ka samne',backc:'Card ka peechay',filter:'Filter',f0:'Asal',f1:'Behtar',f2:'Kala safaid',rot:'Ghumayein',perSheet:'Card per sheet',submit:'Dukaan ko bhejein',s:['Document mil gaya','Cash mil gaya','Printer ko bheja','Print ho raha hai','Le jane ke liye tayyar'],tell:'Yeh code counter par dikha kar cash dein.',collected:'Le liya gaya',none:'Pehle file shamil karein.'},
 ur:{n:'اردو',rtl:1,privacy:'پرنٹ کے بعد آپ کا دستاویز حذف ہو جاتا ہے۔',open:'دکان کھلی ہے',closed:'دکان بند ہے',ready:'پرنٹر تیار',scan:'اسکین',scanS:'کاغذ کی تصویر لیں',id:'شناختی کارڈ کاپی',idS:'آگے اور پیچھے ایک صفحے پر',pass:'پاسپورٹ کاپی',passS:'اصل سائز',doc:'دستاویز شامل کریں',docS:'پی ڈی ایف، تصویر یا فائل',bw:'سیاہ و سفید',color:'رنگین',copies:'کاپیاں',paper:'کاغذ',plain:'سادہ کاغذ',pvc:'پی وی سی کارڈ',micro:'مائیکرو پرنٹ',micron:'صفحات فی طرف',both:'دونوں طرف',pages:'صفحات',sheets:'شیٹس',total:'کل',check:'ٹھیک ہے — ادائیگی چنیں',pay:'ادائیگی',cash:'کاؤنٹر پر نقد ادا کریں',online:'آن لائن (والٹ)',code:'آپ کا کوڈ',amt:'ادا کرنے کی رقم',cancel:'جاب منسوخ کریں',again:'نیا پرنٹ',back:'واپس',add:'صفحات شامل کریں',front:'کارڈ کا سامنے',backc:'کارڈ کا پیچھے',filter:'فلٹر',f0:'اصل',f1:'بہتر',f2:'سیاہ و سفید',rot:'گھمائیں',perSheet:'کارڈ فی شیٹ',submit:'دکان کو بھیجیں',s:['دستاویز موصول','نقد وصول','پرنٹر کو بھیجا','پرنٹ ہو رہا ہے','لینے کے لیے تیار'],tell:'یہ کوڈ کاؤنٹر پر دکھا کر نقد ادا کریں۔',collected:'وصول کر لیا گیا',none:'پہلے فائل شامل کریں۔'},
 ps:{n:'پښتو',rtl:1,privacy:'له چاپ وروسته ستاسو سند ړنګ کیږي.',open:'دوکان خلاص دی',closed:'دوکان بند دی',ready:'پرنټر چمتو دی',scan:'سکین',scanS:'د کاغذ انځور واخلئ',id:'د پېژندپاڼې کاپي',idS:'مخکې او شا په یو پاڼه کې',pass:'د پاسپورټ کاپي',passS:'اصلي اندازه',doc:'سند اضافه کړئ',docS:'PDF، انځور یا فایل',bw:'تور او سپین',color:'رنګینه',copies:'کاپي',paper:'کاغذ',plain:'ساده کاغذ',pvc:'PVC کارت',micro:'مایکرو چاپ',micron:'پاڼې په هر اړخ',both:'دواړه اړخونه',pages:'پاڼې',sheets:'شیټونه',total:'ټول',check:'سم دی — تادیه وټاکئ',pay:'تادیه',cash:'په کاونټر نغدې ورکړئ',online:'آنلاین (والټ)',code:'ستاسو کوډ',amt:'د تادیې مقدار',cancel:'دنده ردول',again:'نوی چاپ',back:'شاته',add:'پاڼې زیات کړئ',front:'د کارت مخ',backc:'د کارت شا',filter:'فلټر',f0:'اصلي',f1:'ښه کول',f2:'تور او سپین',rot:'ګرځول',perSheet:'کارت په هر شیټ',submit:'دوکان ته واستوئ',s:['سند ترلاسه شو','نغدې ترلاسه شوې','پرنټر ته واستول شو','چاپ کیږي','د اخیستو لپاره چمتو'],tell:'دا کوډ په کاونټر وښایاست او نغدې ورکړئ.',collected:'ترلاسه شو',none:'لومړی فایل اضافه کړئ.'}};
+
+
+/* ===== order status + chat strings (added in 2.0). Urdu and Pashto texts should be reviewed by a native speaker. ===== */
+Object.assign(L.en,{s:['Order received','Approved','Printing','Ready to collect'],
+ stNew:'Your order was sent to the shop. They will review it shortly.',stReview:'The shop is reviewing your document.',stInfo:'The shop needs information from you. Please reply in the chat below.',
+ stApproved:'Approved. The shop will print it soon.',stPrint:'Being printed now.',stReady:'Ready to collect. Show your code at the counter.',stDone:'Collected. Thank you!',
+ stRejected:'The shop could not accept this order.',stCancelled:'This order was cancelled.',stFailed:'Printing problem. The shop is checking it.',hold:'The shop has put your order on hold.',
+ chat:'Chat with the shop',chatPh:'Write a message…',send:'Send',sending:'Sending…',notSent:'Not sent',retry:'Retry',seen:'Seen',sent:'Sent',fromShop:'Shop',you:'You',
+ empty:'No messages yet. If the shop has a question, it appears here.',chatClosed:'The chat is closed for this order.',newMsg:'New message from the shop',notify:'Notify me when the shop replies',notifyOn:'Notifications are on',
+ noteLbl:'Message to the shop (optional)',notePh:'e.g. print on A3, staple the pages',offline:'Connection lost. Retrying…',reason:'Reason'});
+Object.assign(L.rur,{s:['Order mil gaya','Manzoor','Print ho raha hai','Le jane ke liye tayyar'],
+ stNew:'Aap ka order dukaan ko bhej diya gaya. Woh jald dekhein ge.',stReview:'Dukaan aap ka document dekh rahi hai.',stInfo:'Dukaan ko aap se maloomat chahiye. Neeche chat mein jawab dein.',
+ stApproved:'Manzoor ho gaya. Dukaan jald print karegi.',stPrint:'Abhi print ho raha hai.',stReady:'Le jane ke liye tayyar. Counter par apna code dikhayein.',stDone:'Le liya gaya. Shukriya!',
+ stRejected:'Dukaan yeh order qabool nahi kar saki.',stCancelled:'Yeh order cancel ho gaya.',stFailed:'Print mein masla aaya. Dukaan dekh rahi hai.',hold:'Dukaan ne aap ka order rok liya hai.',
+ chat:'Dukaan se chat',chatPh:'Paigham likhein…',send:'Bhejein',sending:'Bhej raha hai…',notSent:'Nahi bheja ja saka',retry:'Dobara',seen:'Dekh liya',sent:'Bheja gaya',fromShop:'Dukaan',you:'Aap',
+ empty:'Abhi koi paigham nahi. Dukaan ka sawal yahan nazar aayega.',chatClosed:'Is order ki chat band hai.',newMsg:'Dukaan ka naya paigham',notify:'Dukaan ke jawab par mujhe batayein',notifyOn:'Notifications on hain',
+ noteLbl:'Dukaan ke liye paigham (zaroori nahi)',notePh:'jaise A3 par print karein',offline:'Connection toot gaya. Dobara koshish…',reason:'Wajah'});
+Object.assign(L.ur,{s:['آرڈر موصول','منظور','پرنٹ ہو رہا ہے','لینے کے لیے تیار'],
+ stNew:'آپ کا آرڈر دکان کو بھیج دیا گیا۔ وہ جلد دیکھیں گے۔',stReview:'دکان آپ کی دستاویز دیکھ رہی ہے۔',stInfo:'دکان کو آپ سے معلومات چاہیے۔ براہِ کرم نیچے چیٹ میں جواب دیں۔',
+ stApproved:'منظور ہو گیا۔ دکان جلد پرنٹ کرے گی۔',stPrint:'ابھی پرنٹ ہو رہا ہے۔',stReady:'لینے کے لیے تیار۔ کاؤنٹر پر اپنا کوڈ دکھائیں۔',stDone:'وصول کر لیا گیا۔ شکریہ!',
+ stRejected:'دکان یہ آرڈر قبول نہیں کر سکی۔',stCancelled:'یہ آرڈر منسوخ ہو گیا۔',stFailed:'پرنٹنگ میں مسئلہ آیا۔ دکان دیکھ رہی ہے۔',hold:'دکان نے آپ کا آرڈر روک لیا ہے۔',
+ chat:'دکان سے چیٹ',chatPh:'پیغام لکھیں…',send:'بھیجیں',sending:'بھیجا جا رہا ہے…',notSent:'نہیں بھیجا جا سکا',retry:'دوبارہ',seen:'دیکھ لیا',sent:'بھیجا گیا',fromShop:'دکان',you:'آپ',
+ empty:'ابھی کوئی پیغام نہیں۔ دکان کا سوال یہاں نظر آئے گا۔',chatClosed:'اس آرڈر کی چیٹ بند ہے۔',newMsg:'دکان کا نیا پیغام',notify:'دکان کے جواب پر مجھے بتائیں',notifyOn:'اطلاعات آن ہیں',
+ noteLbl:'دکان کے لیے پیغام (اختیاری)',notePh:'مثلاً A3 پر پرنٹ کریں',offline:'کنکشن ٹوٹ گیا۔ دوبارہ کوشش…',reason:'وجہ'});
+Object.assign(L.ps,{s:['امر ترلاسه شو','منظور شو','چاپ کیږي','د اخیستو لپاره چمتو'],
+ stNew:'ستاسو امر دوکان ته ولېږل شو. دوی به ژر وګوري.',stReview:'دوکان ستاسو سند څاري.',stInfo:'دوکان ستاسو معلومات غواړي. مهرباني وکړئ لاندې چټ کې ځواب ورکړئ.',
+ stApproved:'منظور شو. دوکان به ژر چاپ کړي.',stPrint:'همدا اوس چاپ کیږي.',stReady:'د اخیستو لپاره چمتو. خپل کوډ په کاونټر وښایاست.',stDone:'ترلاسه شو. مننه!',
+ stRejected:'دوکان دا امر ونه مانه.',stCancelled:'دا امر ردول شو.',stFailed:'د چاپ ستونزه رامنځته شوه. دوکان یې څاري.',hold:'دوکان ستاسو امر ودرولی دی.',
+ chat:'له دوکان سره چټ',chatPh:'پیغام ولیکئ…',send:'ولېږئ',sending:'لیږل کیږي…',notSent:'ونه لېږل شو',retry:'بیا',seen:'ولیدل شو',sent:'ولېږل شو',fromShop:'دوکان',you:'تاسو',
+ empty:'تر اوسه هیڅ پیغام نشته. د دوکان پوښتنه به دلته ښکاره شي.',chatClosed:'د دې امر چټ بند دی.',newMsg:'له دوکان نوی پیغام',notify:'د دوکان په ځواب خبر کړئ',notifyOn:'خبرتیاوې فعالې دي',
+ noteLbl:'دوکان ته پیغام (اختیاري)',notePh:'لکه په A3 چاپ کړئ',offline:'اړیکه پرې شوه. بیا هڅه…',reason:'دلیل'});
 
 /* ===== pricing (same maths as 02_pricing_hisaab.ts) ===== */
 function quote(r,i){const cl=(n,a,b)=>Math.min(b,Math.max(a,Math.floor(n||a)));const copies=cl(i.copies,1,500);let faces,sheets,sub,lines=[];
@@ -95,16 +141,17 @@ const api={
  async create(opts,files){ // authoritative price + code come from the server
   const fd=new FormData();fd.append('slug',CFG.SHOP);fd.append('options',JSON.stringify(opts));files.forEach((f,i)=>fd.append('file'+i,f));
   const r=await fetch(`${CFG.SUPABASE_FN}/create-job`,{method:'POST',headers:{apikey:CFG.ANON_KEY},body:fd});if(!r.ok)throw new Error(await r.text());return r.json()},
- async status(j){const r=await fetch(`${CFG.SUPABASE_FN}/job-status?id=${encodeURIComponent(j.id)}&t=${encodeURIComponent(j.token)}`,{headers:{apikey:CFG.ANON_KEY}});const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.error||'Unable to check job status');return data.status},
+ async status(j){const r=await fetch(`${CFG.SUPABASE_FN}/job-status?id=${encodeURIComponent(j.id)}&t=${encodeURIComponent(j.token)}`,{headers:{apikey:CFG.ANON_KEY}});const data=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(data.error||'Unable to check job status'),{status:r.status});return data},
+ async chatList(j,mark){const r=await fetch(`${CFG.SUPABASE_FN}/chat-list?id=${encodeURIComponent(j.id)}&t=${encodeURIComponent(j.token)}${mark?'&mark=1':''}`,{headers:{apikey:CFG.ANON_KEY},cache:'no-store'});const data=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(data.error||'Chat unavailable'),{status:r.status<500?r.status:0});return data},
+ async chatSend(j,body,cid){const r=await fetch(`${CFG.SUPABASE_FN}/chat-send`,{method:'POST',headers:{apikey:CFG.ANON_KEY,'content-type':'application/json'},body:JSON.stringify({id:j.id,t:j.token,body,cid})});const data=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(data.error||'Message not sent'),{status:r.status<500?r.status:0});return data},
  async cancel(j){const r=await fetch(`${CFG.SUPABASE_FN}/cancel-job`,{method:'POST',headers:{apikey:CFG.ANON_KEY,'content-type':'application/json'},body:JSON.stringify({id:j.id,t:j.token})});const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.error||'Unable to cancel job');return data}
 };
-const ORDER=['awaiting_payment','cash_confirmed','sent_to_printer','printing','ready'];
 
 /* ===== state ===== */
-const S={lang:null,screen:'lang',rates:null,kind:null,files:[],pages:1,color:false,copies:1,paper:'plain',duplex:false,micro:1,idPer:4,filter:0,rot:0,pay:'cash',job:null,timer:null,err:''};
+const S={lang:null,screen:'lang',rates:null,kind:null,files:[],pages:1,color:false,copies:1,paper:'plain',duplex:false,micro:1,idPer:4,filter:0,rot:0,pay:'cash',job:null,timer:null,err:'',note:'',draft:'',chat:{msgs:[],out:[],unread:0,can_send:true,loaded:false}};
 const $=s=>document.querySelector(s),t=k=>L[S.lang||'en'][k],esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const go=s=>{S.screen=s;S.err='';render();scrollTo(0,0)};
-const opts=()=>({kind:S.kind==='doc'?'document':S.kind,color:S.color,copies:S.copies,pages:S.pages,duplex:S.duplex,micro:S.micro,paperType:S.paper,idSets:1,idPerSheet:S.idPer,shop_code:S.shopCode||''});
+const opts=()=>({kind:S.kind==='doc'?'document':S.kind,color:S.color,copies:S.copies,pages:S.pages,duplex:S.duplex,micro:S.micro,paperType:S.paper,idSets:1,idPerSheet:S.idPer,shop_code:S.shopCode||'',note:(S.note||'').trim().slice(0,300)||undefined});
 const Q=()=>quote(S.rates,opts());
 
 /* ===== files ===== */
@@ -121,7 +168,8 @@ function seg(name,opts,val){return`<div class="seg" role="group">${opts.map(([v,
 function bar(label,dis,id='next'){const q=S.files.length||S.kind==='id_card'?Q():null;return`<div class="bar"><div>${q?`<div class="total"><span>${t('total')}</span><span>${money(q.subtotal)}</span></div>`:''}<button class="btn" id="${id}" ${dis?'disabled':''}>${label}</button></div></div>`}
 
 function render(){
- const A=$('#app');document.documentElement.dir=L[S.lang||'en'].rtl?'rtl':'ltr';
+ const A=$('#app');document.documentElement.dir=L[S.lang||'en'].rtl?'rtl':'ltr';A.className=S.screen==='job'?'wide':'';
+ if(S.screen==='job'){const el=$('#cin');if(el){S.draft=el.value;S.cinFocus=document.activeElement===el}}
  if(S.screen==='lang'){A.innerHTML=`<div class="logo">${IC.print}</div><h1>Print & Scan</h1><p class="note">Choose your language</p><p class="err">${S.err||''}</p><div class="lang">${Object.keys(L).map(k=>`<button class="big" data-lang="${k}">${L[k].n}</button>`).join('')}</div><p class="note">${L.en.privacy}</p>`;return}
  if(S.screen==='home'){A.innerHTML=header()+`<h1>Print & Scan</h1><p class="note">${t('privacy')}</p>${S.rates.code_only?`<div class="card"><label class="note">Shop code<input id="sc" value="${esc(S.shopCode||'')}" style="width:100%;margin-top:4px"></label></div>`:''}${S.rates.open?'':`<p class="err">${t('closed')}</p>`}<div class="grid">
  ${[['scan','scan','scanS'],['id_card','id','idS'],['passport','pass','passS'],['doc','doc','docS']].map(([k,a,b])=>`<button class="big" data-kind="${k}" ${S.rates.open?'':'disabled'}><span class="ic">${IC[k]}</span>${t(a)}<small>${t(b)}</small></button>`).join('')}</div>
@@ -141,19 +189,30 @@ function render(){
   ${k==='doc'||k==='scan'?`<div class="row"><span>${t('both')}</span>${seg('duplex',[[0,'Off'],[1,'On']],+S.duplex)}</div>
   <div class="row"><span>${t('micro')}</span><select id="mi">${[1,2,4,6,8,9,16].map(n=>`<option value="${n}" ${n===S.micro?'selected':''}>${n===1?'Off':n+' '+t('micron')}</option>`).join('')}</select></div>`:''}
   </div><div class="card"><div class="row"><span>${q.pages} ${t('pages')} → ${q.sheets} ${t('sheets')}</span><b>${money(q.subtotal)}</b></div></div>
+  <div class="card"><label class="note" for="nt">${t('noteLbl')}</label><textarea id="nt" class="notel" maxlength="300" placeholder="${esc(t('notePh'))}">${esc(S.note||'')}</textarea></div>
   <button class="btn sec" id="back">${t('back')}</button>`+bar(t('check'),false);return}
  if(S.screen==='pay'){const q=Q();A.innerHTML=header()+`<h1>${t('pay')}</h1>
   <div class="card"><div class="row"><span>${t('amt')}</span><b style="font-size:24px">${money(q.subtotal)}</b></div></div>
   <button class="big" data-pay="cash" style="width:100%" ${S.sending?'disabled':''}>${t('cash')}</button><br>
   ${CFG.ONLINE?`<button class="big" data-pay="online" style="width:100%" ${CFG.SUPABASE_FN?'':'disabled'}>${t('online')}<small>${CFG.SUPABASE_FN?'':'Needs wallet gateway keys'}</small></button>`:''}
   <p class="err">${S.err}</p>${S.sending?'<p class="note">Sending…</p>':''}<button class="btn sec" id="back" style="margin-top:12px">${t('back')}</button>`;return}
- if(S.screen==='job'){const j=S.job,i=j.status==='completed'?4:ORDER.indexOf(j.status),dead=j.status==='cancelled';
-  A.innerHTML=header()+`<div class="ticket"><span>${t('code')}</span><b>${esc(j.code.slice(0,2))} ${esc(j.code.slice(2))}</b><span>${t('amt')}: <strong>${money(j.total)}</strong></span></div>
-  <p class="note">${t('tell')}</p><div class="card">${t('s').map((s,n)=>`<div class="step ${n<=i?'on':''} ${n===i&&i<4?'now':''}"><i></i>${s}</div>`).join('')}</div>
-  ${j.status==='completed'?`<p class="note">${t('collected')}</p>`:''}${j.status==='failed'?'<p class="err">Printing problem — please ask at the counter.</p>':''}${S.err?`<p class="err">${esc(S.err)}</p>`:''}
-  ${i===0&&!dead?`<button class="btn sec" id="cancel">${t('cancel')}</button>`:''}
-  <button class="btn" id="again" style="margin-top:10px">${t('again')}</button>
-`}
+ if(S.screen==='job'){const j=S.job,i=stepIdx(j.status),dead=['cancelled','rejected'].includes(j.status),done=j.status==='completed';
+  const ban=({new_order:'stNew',awaiting_review:'stReview',awaiting_payment:'stReview',needs_info:'stInfo',approved:'stApproved',ready_to_print:'stApproved',cash_confirmed:'stApproved',sent_to_printer:'stPrint',printing:'stPrint',ready:'stReady',completed:'stDone',rejected:'stRejected',cancelled:'stCancelled',failed:'stFailed'})[j.status]||'stReview';
+  const cls=({needs_info:'info',failed:'bad',rejected:'bad',cancelled:'bad',ready:'',completed:''})[j.status]??'';
+  A.innerHTML=header()+`<div class="jobgrid"><div><div class="ticket"><span>${t('code')}</span><b>${esc(j.code.slice(0,2))} ${esc(j.code.slice(2))}</b><span>${t('amt')}: <strong>${money(j.total)}</strong></span></div>
+  <p class="note">${t('tell')}</p>
+  <div class="banner ${cls}" role="status" id="jbanner">${esc(t(ban))}${j.status==='rejected'&&j.reject_reason?`<br><small>${t('reason')}: ${esc(j.reject_reason)}</small>`:''}${j.status==='needs_info'?`<br><button type="button" class="lnk" id="gochat">↓ ${t('chat')}</button>`:''}</div>${j.hold&&!dead&&!done?`<div class="banner warn">${t('hold')}</div>`:''}
+  ${dead?'':`<div class="card">${t('s').map((s,n)=>`<div class="step ${n<=i?'on':''} ${n===i&&i<4?'now':''}"><i></i>${s}</div>`).join('')}</div>`}
+  ${S.err?`<p class="err" role="alert">${esc(S.err)}</p>`:''}
+  ${CAN_CANCEL.includes(j.status)?`<button class="btn sec" id="cancel">${t('cancel')}</button>`:''}
+  <button class="btn" id="again" style="margin-top:10px">${t('again')}</button></div>
+  <div><div class="card chatc" id="chatcard"><h2>${t('chat')} <b class="bdg" id="cbdg" ${S.chat.unread?'':'hidden'}>${S.chat.unread||''}</b></h2>
+  ${notifyBtn()}<div class="cmsgs" id="cmsgs" aria-live="polite" role="log">${msgsHtml()}</div>
+  <div class="cin"><textarea id="cin" rows="1" maxlength="1000" placeholder="${esc(t('chatPh'))}" aria-label="${esc(t('chat'))}" ${S.chat.can_send===false?'disabled':''}></textarea><button class="btn" id="csend" ${S.chat.can_send===false?'disabled':''}>${t('send')}</button></div>
+  ${S.chat.can_send===false?`<p class="note">${t('chatClosed')}</p>`:''}</div></div></div>`;
+  const ta=$('#cin');if(ta){ta.value=S.draft||'';if(S.cinFocus){ta.focus();try{ta.setSelectionRange(ta.value.length,ta.value.length)}catch{}}}
+  const cm=$('#cmsgs');if(cm)cm.scrollTop=cm.scrollHeight;
+ }
  }
 
 /* ===== events ===== */
@@ -166,9 +225,16 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button,a')
  if(b.id==='rot'){S.rot=(S.rot+90)%360;return render()}
  if(b.id==='back')return go(S.screen==='files'?'home':S.screen==='opts'?'files':'opts');
  if(b.id==='next')return S.files.length?go(S.screen==='files'?'opts':'pay'):0;
- if(b.id==='cancel'){try{await api.cancel(S.job);S.job.status='cancelled';clearInterval(S.timer);S.job=null;forget();return go('home')}catch(x){S.err=x.message||'Unable to cancel job';return render()}}
- if(b.id==='again'){clearInterval(S.timer);S.job=null;forget();return go('home')}
+ if(b.id==='cancel'){try{await api.cancel(S.job);S.job.status='cancelled';clearTimeout(S.timer);S.job=null;forget();return go('home')}catch(x){S.err=x.message||'Unable to cancel job';return render()}}
+ if(b.id==='again'){clearTimeout(S.timer);flashTitle(0);S.job=null;S.chat={msgs:[],out:[],unread:0,can_send:true,loaded:false};S.draft='';S.note='';forget();return go('home')}
+ if(b.id==='csend')return sendMsg();
+ if(b.id==='gochat'){const c=$('#chatcard');if(c)c.scrollIntoView({behavior:'smooth',block:'center'});const ta=$('#cin');if(ta)ta.focus({preventScroll:true});return}
+ if(b.id==='notif'){try{await Notification.requestPermission()}catch{}return render()}
+ if(d.retry){const o=S.chat.out.find(x=>x.cid===d.retry);if(o)sendOut(o);return}
+ if(d.drop){S.chat.out=S.chat.out.filter(x=>x.cid!==d.drop);return renderMsgs()}
 });
+document.addEventListener('input',e=>{if(e.target.id==='nt')S.note=e.target.value;if(e.target.id==='cin'){S.draft=e.target.value;e.target.style.height='auto';e.target.style.height=Math.min(120,e.target.scrollHeight)+'px'}});
+document.addEventListener('keydown',e=>{if(e.target.id==='cin'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&matchMedia('(pointer:fine)').matches){e.preventDefault();sendMsg()}});
 document.addEventListener('change',e=>{const i=e.target;
  if(i.id==='sc')S.shopCode=i.value.trim();if(i.id==='lg'){S.lang=i.value;try{localStorage.setItem('lang',i.value)}catch{}api.rates().then(r=>{S.rates=r;render()}).catch(x=>{S.err=x.message||'Service unavailable';render()})}if(i.id==='fi')addFiles([...i.files]);
  if(i.id==='pt'){S.paper=i.value;render()}if(i.id==='ps'){S.idPer=+i.value;render()}if(i.id==='mi'){S.micro=+i.value;render()}});
@@ -177,17 +243,61 @@ const _go=go;
 document.addEventListener('click',e=>{if(e.target.id==='next'&&S.screen==='opts')go('pay')},true);
 
 const forget=()=>{try{localStorage.removeItem('job:'+CFG.SHOP)}catch{}};
-function poll(){clearInterval(S.timer);S.timer=setInterval(async()=>{try{const s=await api.status(S.job),hadErr=!!S.err;S.err='';if(s&&s!==S.job.status){S.job.status=s;if(S.screen==='job')render()}else if(hadErr&&S.screen==='job')render()
- if(['completed','cancelled','failed'].includes(s)){clearInterval(S.timer);if(['completed','cancelled'].includes(s))forget()}}catch(e){S.err='Connection interrupted. Reconnecting…';if(S.screen==='job')render()}},2500)}
+
+/* ===== live chat with the shop (this order only) ===== */
+const ORDER_STEP={new_order:0,awaiting_review:0,awaiting_payment:0,needs_info:0,approved:1,ready_to_print:1,cash_confirmed:1,sent_to_printer:2,printing:2,ready:3,completed:4};
+const stepIdx=s=>ORDER_STEP[s]??0;
+const CAN_CANCEL=['new_order','awaiting_review','needs_info','approved','ready_to_print','awaiting_payment'];
+const clk=iso=>{const d=new Date(iso);return d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})};
+const uid=()=>(crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3)|8).toString(16)}));
+function msgsHtml(){const C=S.chat,all=C.msgs.map(m=>({...m,mine:m.sender==='customer'})).concat(C.out.map(o=>({id:o.cid,mine:true,body:o.body,created_at:o.at,out:o})));
+ if(!all.length)return`<p class="note" style="margin:auto;text-align:center">${t('empty')}</p>`;
+ return all.map(m=>{const foot=m.out?(m.out.failed?`<span class="bad">${t('notSent')}${m.out.why?': '+esc(m.out.why):''}</span> <button type="button" class="lnk" data-retry="${esc(m.id)}">${t('retry')}</button> <button type="button" class="lnk" data-drop="${esc(m.id)}">✕</button>`:t('sending')):m.mine?`${clk(m.created_at)} · ${m.read_by_owner_at?`<span class="seen">✓✓ ${t('seen')}</span>`:`✓ ${t('sent')}`}`:clk(m.created_at);
+  return`<div class="cm ${m.mine?'me':'shop'}${m.out?' pend':''}${m.fresh?' newm':''}" data-id="${esc(m.id)}">${m.mine?'':`<div class="who">${t('fromShop')}</div>`}<div class="b">${esc(m.body)}</div><div class="t">${foot}</div></div>`}).join('')}
+function renderMsgs(){const el=$('#cmsgs');if(!el)return;const near=el.scrollHeight-el.scrollTop-el.clientHeight<80;el.innerHTML=msgsHtml();if(near||S.stick){el.scrollTop=el.scrollHeight;S.stick=false}
+ const b=$('#cbdg');if(b){b.hidden=!S.chat.unread;b.textContent=S.chat.unread||''}}
+const canNotify=()=>typeof Notification!=='undefined';
+function notifyBtn(){if(!canNotify())return'';return Notification.permission==='granted'?`<p class="note" style="margin:0 0 8px">🔔 ${t('notifyOn')}</p>`:Notification.permission==='default'?`<button type="button" class="btn sec" id="notif" style="margin-bottom:10px;padding:10px">🔔 ${t('notify')}</button>`:''}
+function pushNote(title,body,tag){try{if(canNotify()&&Notification.permission==='granted'&&document.visibilityState!=='visible'){const n=new Notification(title,{body,tag,icon:undefined});n.onclick=()=>{window.focus();n.close()}}}catch{}
+ try{if(document.visibilityState!=='visible'&&navigator.vibrate)navigator.vibrate([120,60,120])}catch{}}
+let titleT=null;const T0=document.title;
+function flashTitle(n){clearInterval(titleT);if(!n||document.visibilityState==='visible'){document.title=T0;return}let on=false;titleT=setInterval(()=>{on=!on;document.title=on?`(${n}) ${t('newMsg')}`:T0},1200)}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){flashTitle(0);if(S.job)pollNow()}});
+
+function applyChat(r){const C=S.chat,J=S.job;let full=false;
+ if(r.status&&r.status!==J.status){const old=J.status;J.status=r.status;full=true;if(old&&document.visibilityState!=='visible'){const k=({approved:'stApproved',printing:'stPrint',ready:'stReady',rejected:'stRejected',needs_info:'stInfo',completed:'stDone',failed:'stFailed'})[r.status];if(k)pushNote(L[S.lang||'en'].chat,t(k),'st-'+r.status)}}
+ if(!!r.hold!==!!J.hold){J.hold=!!r.hold;full=true}
+ if((r.reject_reason||null)!==(J.reject_reason||null)){J.reject_reason=r.reject_reason||null;full=true}
+ if(typeof r.can_send==='boolean'&&r.can_send!==C.can_send){C.can_send=r.can_send;full=true}
+ if(Array.isArray(r.messages)){const first=!C.loaded;const known=new Set(C.msgs.map(m=>m.id));let fresh=0;
+  r.messages.forEach(m=>{if(!known.has(m.id)&&m.sender==='owner'&&!first){m.fresh=true;fresh++}});
+  const sig=x=>x.map(m=>m.id+(m.read_by_owner_at?'r':'')+(m.read_by_customer_at?'c':'')).join(',');const changed=sig(r.messages)!==sig(C.msgs);
+  // a customer message that is now in the list is no longer "pending"
+  C.out=C.out.filter(o=>!r.messages.some(m=>m.client_id===o.cid));C.msgs=r.messages;C.loaded=true;
+  C.unread=document.visibilityState==='visible'?0:r.unread||0;
+  if(fresh){pushNote(L[S.lang||'en'].fromShop,r.messages.filter(m=>m.fresh).map(m=>m.body).pop().slice(0,120),'chat-'+J.id);flashTitle(fresh);S.stick=true}
+  if(changed||fresh)full?0:renderMsgs();if(fresh)setTimeout(()=>{C.msgs.forEach(m=>delete m.fresh)},4000)}
+ if(full&&S.screen==='job')render();
+}
+async function pollNow(){if(!S.job)return;try{const vis=document.visibilityState==='visible'&&S.screen==='job';const r=await api.chatList(S.job,vis);if(S.err){S.err='';if(S.screen==='job')render()}applyChat(r);retryOut(true)}catch(e){if(e.status===404){forget();S.job=null;go('home');return}if(!S.err){S.err=t('offline');if(S.screen==='job')render()}}}
+function poll(){clearTimeout(S.timer);const tick=async()=>{if(!S.job)return;await pollNow();if(S.job&&!['completed','cancelled'].includes(S.job.status))S.timer=setTimeout(tick,document.visibilityState==='visible'?2500:10000)};tick()}
+async function sendOut(o){o.failed=false;o.why='';renderMsgs();
+ try{const r=await api.chatSend(S.job,o.body,o.cid);S.chat.out=S.chat.out.filter(x=>x!==o);if(!S.chat.msgs.some(m=>m.id===r.message.id))S.chat.msgs.push(r.message);
+  if(r.status&&r.status!==S.job.status){S.job.status=r.status;S.stick=true;if(S.screen==='job')return render()}S.stick=true;renderMsgs()}
+ catch(e){o.tries=(o.tries||0)+1;o.failed=true;o.net=(!e.status||e.status===429)&&o.tries<8;o.why=e.status?e.message:'';renderMsgs()}}   // network errors and "too fast" are retried automatically (bounded); other errors need the customer
+let lastRetry=0;function retryOut(auto){if(auto&&Date.now()-lastRetry<8000)return;lastRetry=Date.now();S.chat.out.filter(o=>o.failed&&o.net).forEach(sendOut)}
+function sendMsg(){const ta=$('#cin');if(!ta)return;const body=ta.value.trim();if(!body||S.chat.can_send===false)return;if(body.length>1000)return;
+ const o={cid:uid(),body,at:new Date().toISOString()};S.chat.out.push(o);ta.value='';S.draft='';S.stick=true;sendOut(o)}
+
 async function submit(){
  if(S.sending)return;S.sending=true;S.err='';render();
  try{const files=await Promise.all(S.files.map(f=>bake(f,S.filter,S.rot)));const q=await api.create(opts(),files);
-  S.job={...q,status:'awaiting_payment'};try{localStorage.setItem('job:'+CFG.SHOP,JSON.stringify(S.job))}catch{}
+  S.job={...q,status:q.status||'new_order'};S.chat={msgs:[],out:[],unread:0,can_send:true,loaded:false};S.note='';try{localStorage.setItem('job:'+CFG.SHOP,JSON.stringify(S.job))}catch{}
   S.sending=false;go('job');poll();
  }catch(x){S.sending=false;let m=String(x.message||x);try{m=JSON.parse(m).error||m}catch{}S.err=m;render()}}
 (async()=>{try{if(!CFG.SUPABASE_FN||!CFG.ANON_KEY){S.err='Print service is not configured. Please contact the shop.';render();return}if(!CFG.SHOP){S.err='Invalid shop QR code. Scan the QR poster at the counter.';render();return}const j=JSON.parse(localStorage.getItem('job:'+CFG.SHOP)||'null');
- if(j&&j.id){S.lang=localStorage.getItem('lang')||'en';S.rates=await api.rates();S.job=j;const s=await api.status(j);
-  if(s&&!['completed','cancelled'].includes(s)){j.status=s;S.screen='job';poll()}else forget()}}catch{}
+ if(j&&j.id){S.lang=localStorage.getItem('lang')||'en';S.rates=await api.rates();S.job=j;const r=await api.status(j),s=r&&r.status;
+  if(s&&!['completed','cancelled'].includes(s)){j.status=s;j.hold=!!r.hold;j.reject_reason=r.reject_reason||null;S.screen='job';poll()}else forget()}}catch(e){if(e&&e.status===404)forget()}
  render()})().catch(e=>{const a=document.querySelector('#app');if(a)a.innerHTML='<div class=\"card err\">'+esc(e.message||'Service unavailable')+'</div>'});
 </script>
 </body>
