@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Contact Shop and My Orders</title>
+<style>body{font:16px system-ui;margin:0;padding:16px;max-width:720px;margin:auto}input,textarea,button{font:inherit;width:100%;box-sizing:border-box;padding:10px;margin:4px 0}div.c{border:1px solid #ccc;border-radius:8px;padding:8px;margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}.me{background:#eef5ff;color:#000}</style>
+<a id="back" href="./">‹ Print shop</a><h2>Contact Shop and My Orders</h2><p id="err" role="alert"></p>
+<section id="in"><h3>New here</h3><input id="nm" placeholder="Your name"><input id="ph" type="tel" placeholder="Contact number"><button id="reg">Get my Recovery Code</button>
+<h3>I have a code</h3><input id="cd" placeholder="Recovery Code" autocomplete="off"><button id="go">Open my history</button></section>
+<section id="app" hidden><div class="c">Your Recovery Code: <b id="my"></b><br>Save it somewhere safe. Anyone with it can see your orders.</div><button id="out">Forget me on this phone</button>
+<h3>My Orders</h3><div id="ord"></div><h3 id="tt"></h3><button id="gen">General enquiry chat</button><div id="msg"></div><textarea id="tx" maxlength="1000" placeholder="Message"></textarea><button id="send">Send</button></section>
+<script src="config.js"></script><script>
+const $=i=>document.getElementById(i),C=window.APP_CONFIG,SHOP=new URLSearchParams(location.search).get('shop'),K='rc:'+SHOP;
+let code='',job=null,title='General enquiry';
+const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+async function api(o){const r=await fetch(C.SUPABASE_FN+'/portal',{method:'POST',headers:{apikey:C.ANON_KEY,'content-type':'application/json'},body:JSON.stringify({shop:SHOP,code,...o})});const d=await r.json();if(d.error)throw Error(d.error);return d}
+const box=(t,c,f)=>{const e=document.createElement(f?'button':'div');e.className='c '+(c||'');e.textContent=t;e.onclick=f||null;return e};
+async function load(extra){const at=job,d=await api({action:'data',job:at,...extra});if(at!==job)return;$('err').textContent='';$('in').hidden=true;$('app').hidden=false;$('my').textContent=code.match(/.{1,4}/g).join('-');$('tt').textContent=title;
+$('ord').replaceChildren(...d.orders.map(o=>box(`${o.pickup_code} · ${new Date(o.created_at).toLocaleString()}\n${o.kind} · ${C.CUR} ${o.total} · ${o.paid?'Paid':'Not paid'} · ${o.status.replaceAll('_',' ')}${o.unread?' · '+o.unread+' new':''}`,'',()=>{job=o.id;title='Order '+o.pickup_code;run(load)})));
+$('msg').replaceChildren(...d.messages.map(m=>box(`${m.body}\n${m.sender==='customer'?'You':'Shop'} · ${new Date(m.created_at).toLocaleString()}${m.sender==='customer'?(m.read_by_owner_at?' · Read':' · Sent'):''}`,m.sender==='customer'?'me':'')))}
+async function open_(c){code=c.replace(/[^0-9a-f]/gi,'').toUpperCase();await api({action:'data'});put(K,code);
+for(const j of [...(get('jobs:'+SHOP)||[]),get('job:'+SHOP)])if(j&&j.id)await api({action:'claim',job:j.id,token:j.token});await load()}
+const run=async f=>{try{await f()}catch(e){$('err').textContent=e.message}};
+$('reg').onclick=()=>run(async()=>{const d=await api({action:'register',name:$('nm').value,phone:$('ph').value});put(K,d.code);await open_(d.code)});
+$('go').onclick=()=>run(()=>open_($('cd').value));
+$('send').onclick=()=>run(async()=>{const b=$('send');b.disabled=true;try{await load({action:'send',body:$('tx').value});$('tx').value=''}finally{b.disabled=false}});
+$('gen').onclick=()=>{job=null;title='General enquiry';run(load)};
+$('out').onclick=()=>{localStorage.removeItem(K);localStorage.removeItem('jobs:'+SHOP);localStorage.removeItem('job:'+SHOP);location.reload()};
+$('back').href='./?shop='+encodeURIComponent(SHOP);
+if(get(K))run(()=>open_(get(K)));setInterval(()=>{if(code&&!$('app').hidden&&!document.hidden)run(load)},5000);
+</script>

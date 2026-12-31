@@ -66,6 +66,9 @@ select{font:inherit;padding:9px 10px;border-radius:12px;border:1.5px solid var(-
 </style>
 </head>
 <body>
+<a id="portal" style="display:block;text-align:center;padding:12px;background:#1d4ed8;color:#fff">Contact Shop · My Orders · Get Recovery Code</a>
+<script>document.getElementById("portal").href="portal.html?shop="+encodeURIComponent(new URLSearchParams(location.search).get("shop")||"")</script>
+
 <div id="app"></div>
 <script src="config.js"></script>
 <script>
@@ -292,7 +295,7 @@ function sendMsg(){const ta=$('#cin');if(!ta)return;const body=ta.value.trim();i
 async function submit(){
  if(S.sending)return;S.sending=true;S.err='';render();
  try{const files=await Promise.all(S.files.map(f=>bake(f,S.filter,S.rot)));const q=await api.create(opts(),files);
-  S.job={...q,status:q.status||'new_order'};S.chat={msgs:[],out:[],unread:0,can_send:true,loaded:false};S.note='';try{localStorage.setItem('job:'+CFG.SHOP,JSON.stringify(S.job))}catch{}
+  S.job={...q,status:q.status||'new_order'};S.chat={msgs:[],out:[],unread:0,can_send:true,loaded:false};S.note='';try{localStorage.setItem('jobs:'+CFG.SHOP,JSON.stringify([...JSON.parse(localStorage.getItem('jobs:'+CFG.SHOP)||'[]'),{id:S.job.id,token:S.job.token}].slice(-30)));localStorage.setItem('job:'+CFG.SHOP,JSON.stringify(S.job))}catch{}
   S.sending=false;go('job');poll();
  }catch(x){S.sending=false;let m=String(x.message||x);try{m=JSON.parse(m).error||m}catch{}S.err=m;render()}}
 (async()=>{try{if(!CFG.SUPABASE_FN||!CFG.ANON_KEY){S.err='Print service is not configured. Please contact the shop.';render();return}if(!CFG.SHOP){S.err='Invalid shop QR code. Scan the QR poster at the counter.';render();return}const j=JSON.parse(localStorage.getItem('job:'+CFG.SHOP)||'null');
