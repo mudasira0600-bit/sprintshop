@@ -17,3 +17,4 @@ Use that URL as the Customer Website HTTPS URL in the desktop app.
 Security: config.js contains only the Supabase project URL and public publishable key. Never add a Supabase secret or service_role key here.
 
 Before customer use, deploy the required Supabase Edge Functions and verify the app end-to-end.
+Deployment refresh
